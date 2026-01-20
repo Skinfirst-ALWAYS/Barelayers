@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>barelayers — Soft Luxury, Skin-First Beauty Blog</title>
+  <meta name="description" content="barelayers is a skin-first beauty journal: minimal makeup, skincare textures, and soft layers that enhance real skin." />
+
+  <!-- Social preview (optional) -->
+  <meta property="og:title" content="barelayers — Soft Luxury, Skin-First Beauty Blog" />
+  <meta property="og:description" content="Minimal makeup, skincare textures, and soft layers that respect real skin. Skin first, always." />
+  <meta property="og:type" content="website" />
+
+  <style>
+    :root{
+      --bg:#fbfaf8;
+      --paper:#ffffff;
+      --ink:#141414;
+      --muted:#6b6b6b;
+      --line:rgba(20,20,20,.10);
+      --line2:rgba(20,20,20,.14);
+      --shadow:0 18px 40px rgba(20,20,20,.08);
+      --shadow2:0 10px 22px rgba(20,20,20,.08);
+      --radius:22px;
+      --radius2:16px;
+      --max:1120px;
+      --serif: ui-serif, Georgia, "Times New Roman", Times, serif;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --focus: 0 0 0 4px rgba(20,20,20,.10);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      color:var(--ink);
+      font-family:var(--sans);
+      line-height:1.55;
+      background:
+        radial-gradient(1200px 650px at 30% 10%, rgba(240, 228, 214, .55), transparent 60%),
+        radial-gradient(900px 500px at 70% 0%, rgba(240, 214, 220, .45), transparent 55%),
+        var(--bg);
+      -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
+    }
+    a{color:inherit; text-decoration:none}
+    a:focus{outline:none; box-shadow:var(--focus); border-radius:10px}
+    .wrap{max-width:var(--max); margin:0 auto; padding:26px 18px 72px}
+
+    /* Topbar */
+    .topbar{
+      position:sticky; top:0; z-index:30;
+      background:rgba(251,250,248,.72);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    .topbar .inner{
+      max-width:var(--max);
+      margin:0 auto;
+      padding:14px 18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+    }
+    .brand{display:flex; flex-direction:column; gap:4px}
+    .brand .name{font-family:var(--serif); font-size:18px; letter-spacing:.2px}
+    .brand .tag{font-size:12px; color:var(--muted); letter-spacing:.12em; text-transform:uppercase}
+    nav{display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end}
+    .navlink{font-size:13px; color:var(--muted); padding:8px 10px; border-radius:999px; border:1px solid transparent}
+    .navlink:hover{border-color:var(--line); color:var(--ink); background:rgba(255,255,255,.6)}
+    .navlink.active{border-color:rgba(20,20,20,.18); color:var(--ink); background:rgba(255,255,255,.85)}
+
+    /* Layout */
+    .grid{display:grid; grid-template-columns: 1.6fr .95fr; gap:18px; align-items:start}
+    @media (max-width: 980px){ .grid{grid-template-columns:1fr} }
+
+    /* Cards */
+    .card{
+      background:rgba(255,255,255,.82);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .card.pad{padding:18px}
+    .soft{background:rgba(255,255,255,.70)}
+
+    /* Hero */
+    .hero{margin-top:10px}
+    .heroGrid{display:grid; grid-template-columns: 1.15fr .85fr; gap:0}
+    @media (max-width: 900px){ .heroGrid{grid-template-columns:1fr} }
+    .heroMain{padding:26px 26px 22px}
+    .kicker{font-size:12px; color:var(--muted); letter-spacing:.18em; text-transform:uppercase}
+    h1{margin:10px 0 10px; font-family:var(--serif); font-size:42px; line-height:1.12}
+    @media (max-width:520px){ h1{font-size:34px} }
+    .sub{margin:0 0 18px; color:var(--muted); max-width:60ch}
+    .ctaRow{display:flex; gap:10px; flex-wrap:wrap}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:11px 14px; border-radius:999px; border:1px solid var(--line);
+      background:rgba(255,255,255,.92);
+      font-size:13px; cursor:pointer;
+    }
+    .btn:hover{border-color:rgba(20,20,20,.20)}
+    .btn.primary{background:rgba(20,20,20,.92); color:#fff; border-color:transparent}
+    .btn.primary:hover{background:rgba(20,20,20,.98)}
+    .heroSide{
+      padding:22px;
+      border-left:1px solid var(--line);
+      background:
+        radial-gradient(600px 380px at 40% 10%, rgba(240, 228, 214, .65), transparent 60%),
+        radial-gradient(520px 340px at 70% 60%, rgba(240, 214, 220, .55), transparent 58%),
+        rgba(255,255,255,.55);
+    }
+    @media (max-width: 900px){ .heroSide{border-left:none; border-top:1px solid var(--line)} }
+    .sig{margin-top:10px; padding:10px 12px; border-radius:14px; border:1px solid var(--line); background:rgba(255,255,255,.65); font-family:var(--serif)}
+    .pillRow{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 10px; border-radius:999px;
+      border:1px solid rgba(20,20,20,.14);
+      background:rgba(255,255,255,.6);
+      font-size:12px; color:var(--muted);
+    }
+    .pill b{color:var(--ink); font-weight:600}
+
+    /* Section title */
+    .sectionTitle{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:18px 0 10px}
+    .sectionTitle h2{margin:0; font-family:var(--serif); font-size:22px}
+    .sectionTitle .small{font-size:12px; color:var(--muted)}
+
+    /* Featured */
+    .featured{display:grid; grid-template-columns: 1fr 1fr; gap:14px}
+    @media (max-width: 720px){ .featured{grid-template-columns:1fr} }
+    .postCard{
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      overflow:hidden;
+      background:rgba(255,255,255,.82);
+      box-shadow:var(--shadow2);
+      transition: transform .12s ease, border-color .12s ease;
+    }
+    .postCard:hover{transform: translateY(-2px); border-color:rgba(20,20,20,.18)}
+    .thumb{
+      height:165px;
+      background:
+        radial-gradient(600px 260px at 25% 25%, rgba(240, 228, 214, .85), transparent 55%),
+        radial-gradient(520px 260px at 75% 45%, rgba(240, 214, 220, .75), transparent 58%),
+        linear-gradient(135deg, rgba(255,255,255,.85), rgba(255,255,255,.55));
+      border-bottom:1px solid var(--line);
+    }
+    .postBody{padding:14px 14px 16px}
+    .meta{display:flex; flex-wrap:wrap; gap:8px; align-items:center; color:var(--muted); font-size:12px}
+    .dot{width:4px; height:4px; border-radius:999px; background:rgba(20,20,20,.24)}
+    .postTitle{margin:8px 0 6px; font-family:var(--serif); font-size:20px; line-height:1.2}
+    .excerpt{margin:0; color:var(--muted); max-width:62ch}
+
+    /* Latest feed */
+    .feed{display:grid; gap:12px}
+    .feedItem{
+      display:grid; grid-template-columns: 140px 1fr; gap:12px;
+      padding:12px; border:1px solid var(--line); border-radius:var(--radius);
+      background:rgba(255,255,255,.75)
+    }
+    @media (max-width: 560px){ .feedItem{grid-template-columns:1fr} }
+    .miniThumb{
+      height:92px; border-radius:14px; border:1px solid var(--line);
+      background:
+        radial-gradient(420px 180px at 30% 25%, rgba(240, 228, 214, .9), transparent 55%),
+        radial-gradient(420px 180px at 70% 55%, rgba(240, 214, 220, .75), transparent 58%),
+        linear-gradient(135deg, rgba(255,255,255,.9), rgba(255,255,255,.55));
+    }
+    .feedItem h3{margin:0 0 6px; font-family:var(--serif); font-size:18px; line-height:1.25}
+    .feedItem p{margin:0; color:var(--muted)}
+
+    /* Sidebar */
+    .sideStack{display:grid; gap:12px}
+    .bio h3{margin:0 0 8px; font-family:var(--serif); font-size:18px}
+    .bio p{margin:0; color:var(--muted)}
+    .list{display:grid; gap:10px; margin-top:10px}
+    .list a{
+      display:flex; align-items:flex-start; justify-content:space-between; gap:10px;
+      padding:10px 12px; border-radius:14px; border:1px solid var(--line);
+      background:rgba(255,255,255,.72)
+    }
+    .list a:hover{border-color:rgba(20,20,20,.18)}
+    .list .t{font-size:13px}
+    .list .s{font-size:12px; color:var(--muted); white-space:nowrap}
+
+    .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+    .chip{
+      font-size:12px; padding:8px 10px; border-radius:999px;
+      border:1px solid var(--line); background:rgba(255,255,255,.8); color:var(--muted)
+    }
+    .chip:hover{border-color:rgba(20,20,20,.18); color:var(--ink)}
+
+    /* Newsletter */
+    .news h3{margin:0 0 6px; font-family:var(--serif); font-size:18px}
+    .news p{margin:0 0 12px; color:var(--muted)}
+    .formRow{display:flex; gap:8px}
+    .input{
+      flex:1; padding:11px 12px; border-radius:999px;
+      border:1px solid var(--line2); background:rgba(255,255,255,.92);
+      font-size:13px
+    }
+    .input:focus{outline:none; box-shadow:var(--focus)}
+
+    /* Footer */
+    footer{margin-top:22px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:12px}
+    .footGrid{display:grid; grid-template-columns:1.2fr .8fr; gap:12px}
+    @media (max-width: 760px){ .footGrid{grid-template-columns:1fr} }
+    .footLinks{display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end}
+
+    .sr{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0}
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="inner">
+      <a class="brand" href="#top" aria-label="barelayers home">
+        <div class="name">barelayers</div>
+        <div class="tag">Soft luxury • skin-first minimal</div>
+      </a>
+
+      <nav aria-label="Primary">
+        <a class="navlink active" href="#top">Home</a>
+        <a class="navlink" href="#latest">Latest</a>
+        <a class="navlink" href="#categories">Categories</a>
+        <a class="navlink" href="#about">About</a>
+        <a class="navlink" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero card">
+      <div class="heroGrid">
+        <div class="heroMain">
+          <div class="kicker">A beauty journal</div>
+          <h1>Soft layers for real skin.</h1>
+          <p class="sub">
+            Minimal makeup, skincare textures, and calm routines — all faceless and editorial.
+            Built for the days you want skin to look like skin.
+          </p>
+          <div class="ctaRow">
+            <a class="btn primary" href="#latest">Read the latest</a>
+            <a class="btn" href="#newsletter">Get updates</a>
+            <a class="btn" href="#categories">Browse categories</a>
+          </div>
+        </div>
+
+        <aside class="heroSide" aria-label="Site highlights">
+          <div class="kicker">Signature</div>
+          <div class="sig">“Skin first, always.”</div>
+          <div class="pillRow">
+            <span class="pill"><b>Style</b> Faceless editorial</span>
+            <span class="pill"><b>Focus</b> Texture + finish</span>
+            <span class="pill"><b>Vibe</b> Quiet luxury</span>
+            <span class="pill"><b>Best for</b> Bare skin days</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="grid">
+      <!-- Main -->
+      <div>
+        <div class="sectionTitle">
+          <h2>Featured</h2>
+          <div class="small">Handpicked reads</div>
+        </div>
+
+        <section class="featured" aria-label="Featured posts">
+          <article class="postCard">
+            <a href="#post-bare-skin-blush" aria-label="Read Bare Skin Blush">
+              <div class="thumb" role="img" aria-label="Soft gradient placeholder image"></div>
+              <div class="postBody">
+                <div class="meta"><span>Makeup</span><span class="dot"></span><span>6 min read</span><span class="dot"></span><span>Blush</span></div>
+                <h3 class="postTitle">Bare Skin Blush: When Color Respects Skin</h3>
+                <p class="excerpt">A calm, skin-first approach to blush that melts in — no base makeup needed. Tap, blend, and stop early.</p>
+              </div>
+            </a>
+          </article>
+
+          <article class="postCard">
+            <a href="#post-texture" aria-label="Read Texture Is the New Coverage">
+              <div class="thumb" role="img" aria-label="Soft gradient placeholder image"></div>
+              <div class="postBody">
+                <div class="meta"><span>Skincare</span><span class="dot"></span><span>5 min read</span><span class="dot"></span><span>Texture</span></div>
+                <h3 class="postTitle">Texture Is the New Coverage</h3>
+                <p class="excerpt">Why finish matters more than full coverage — and how to create a soft-focus look using thin layers.</p>
+              </div>
+            </a>
+          </article>
+        </section>
+
+        <div id="latest" class="sectionTitle" style="margin-top:22px">
+          <h2>Latest</h2>
+          <div class="small">New posts, added weekly</div>
+        </div>
+
+        <section class="feed" aria-label="Latest posts list">
+          <article class="feedItem">
+            <div class="miniThumb" aria-hidden="true"></div>
+            <div>
+              <div class="meta"><span>Skincare</span><span class="dot"></span><span>4 min read</span><span class="dot"></span><span>Barrier</span></div>
+              <h3><a href="#post-barrier">The Soft Barrier Routine (3 Steps)</a></h3>
+              <p>Cleanse gently, hydrate deeply, seal softly — a minimalist routine that makes makeup sit better without extra steps.</p>
+            </div>
+          </article>
+
+          <article class="feedItem">
+            <div class="miniThumb" aria-hidden="true"></div>
+            <div>
+              <div class="meta"><span>Makeup</span><span class="dot"></span><span>3 min read</span><span class="dot"></span><span>Placement</span></div>
+              <h3><a href="#post-placement">Blush Placement: 3 Minimal Moods</a></h3>
+              <p>One blush, three placements — lifted, soft flush, sun-kissed. Same product, different energy.</p>
+            </div>
+          </article>
+
+          <article class="feedItem">
+            <div class="miniThumb" aria-hidden="true"></div>
+            <div>
+              <div class="meta"><span>Skincare</span><span class="dot"></span><span>5 min read</span><span class="dot"></span><span>Notes</span></div>
+              <h3><a href="#post-ingredient">How to Read Texture Like an Ingredient List</a></h3>
+              <p>A simple way to choose products by finish and feel — so your routine stays soft, calm, and consistent.</p>
+            </div>
+          </article>
+        </section>
+
+        <div id="categories" class="sectionTitle" style="margin-top:22px">
+          <h2>Categories</h2>
+          <div class="small">Browse by mood</div>
+        </div>
+
+        <section class="card pad soft" aria-label="Categories">
+          <div class="chips">
+            <a class="chip" href="#post-bare-skin-blush">Bare Skin Blush</a>
+            <a class="chip" href="#post-barrier">Skin Prep</a>
+            <a class="chip" href="#post-ingredient">Textures</a>
+            <a class="chip" href="#post-texture">Quiet Luxury</a>
+            <a class="chip" href="#post-placement">Minimal Makeup</a>
+          </div>
+          <p style="margin:12px 0 0; color:var(--muted)">
+            Tip: Keep it luxe by repeating the same visual rules — natural light, neutral backgrounds, thin layers.
+          </p>
+        </section>
+
+        <!-- Pinned preview content (simple in-page placeholders) -->
+        <div id="post-bare-skin-blush" class="sectionTitle" style="margin-top:22px">
+          <h2>Pinned: Bare Skin Blush</h2>
+          <div class="small">Preview</div>
+        </div>
+
+        <article class="card pad" aria-label="Pinned post preview">
+          <div class="meta"><span>Makeup</span><span class="dot"></span><span>Updated Jan 20, 2026</span><span class="dot"></span><span>Skin first</span></div>
+          <h3 style="margin:10px 0 8px; font-family:var(--serif); font-size:26px; line-height:1.2">
+            Bare Skin Blush: When Color Respects Skin
+          </h3>
+          <p style="margin:0 0 10px; color:var(--muted)">
+            Blush isn’t a finishing touch — it’s a skin enhancement. On bare skin, pigment melts, softens, and looks like it belongs.
+          </p>
+          <p style="margin:0 0 10px; color:var(--muted)">
+            <b>Faceless method:</b> moisturize → warm between fingers → tap (don’t swipe) → blur edges → stop early.
+          </p>
+          <div class="ctaRow" style="margin-top:10px">
+            <a class="btn primary" href="#newsletter">Subscribe for more</a>
+            <a class="btn" href="#top">Back to top</a>
+          </div>
+        </article>
+
+        <!-- Extra anchors for placeholders -->
+        <div id="post-texture" class="sectionTitle" style="margin-top:22px">
+          <h2>Texture Is the New Coverage</h2>
+          <div class="small">Preview</div>
+        </div>
+        <article class="card pad">
+          <p style="margin:0; color:var(--muted)">
+            Coming soon. (When you’re ready, we’ll make this a real post page: <span style="font-family:var(--mono)">/posts/texture-is-the-new-coverage.html</span>.)
+          </p>
+        </article>
+
+        <div id="post-barrier" class="sectionTitle" style="margin-top:22px">
+          <h2>The Soft Barrier Routine (3 Steps)</h2>
+          <div class="small">Preview</div>
+        </div>
+        <article class="card pad">
+          <p style="margin:0; color:var(--muted)">Coming soon.</p>
+        </article>
+
+        <div id="post-placement" class="sectionTitle" style="margin-top:22px">
+          <h2>Blush Placement: 3 Minimal Moods</h2>
+          <div class="small">Preview</div>
+        </div>
+        <article class="card pad">
+          <p style="margin:0; color:var(--muted)">Coming soon.</p>
+        </article>
+
+        <div id="post-ingredient" class="sectionTitle" style="margin-top:22px">
+          <h2>How to Read Texture Like an Ingredient List</h2>
+          <div class="small">Preview</div>
+        </div>
+        <article class="card pad">
+          <p style="margin:0; color:var(--muted)">Coming soon.</p>
+        </article>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="sideStack">
+        <section id="about" class="card pad bio" aria-label="About">
+          <h3>About barelayers</h3>
+          <p>
+            A quiet beauty journal rooted in a skin-first philosophy. Minimal makeup, skincare textures, and soft layering —
+            created to celebrate real skin through gentle layers.
+          </p>
+          <div class="sig">Skin first, always.</div>
+          <div class="pillRow">
+            <span class="pill"><b>Posting</b> 1–2× / week</span>
+            <span class="pill"><b>Style</b> Faceless</span>
+          </div>
+        </section>
+
+        <section class="card pad" aria-label="Popular posts">
+          <div class="sectionTitle" style="margin:0 0 6px">
+            <h2 style="font-size:18px">Popular</h2>
+            <div class="small">Reader favorites</div>
+          </div>
+          <div class="list">
+            <a href="#post-bare-skin-blush"><span class="t">Bare Skin Blush</span><span class="s">6 min</span></a>
+            <a href="#post-barrier"><span class="t">Soft Barrier Routine</span><span class="s">4 min</span></a>
+            <a href="#post-placement"><span class="t">Blush Placement Moods</span><span class="s">3 min</span></a>
+          </div>
+        </section>
+
+        <section id="newsletter" class="card pad news" aria-label="Newsletter">
+          <h3>Get updates</h3>
+          <p>One email when a new post drops. Calm, minimal, and useful.</p>
+          <form class="formRow" onsubmit="return fakeSubscribe(event)">
+            <label class="sr" for="email">Email</label>
+            <input class="input" id="email" name="email" type="email" placeholder="you@example.com" required />
+            <button class="btn primary" type="submit">Subscribe</button>
+          </form>
+          <p id="subMsg" style="margin:10px 0 0; color:var(--muted); font-size:12px">No spam. Unsubscribe anytime.</p>
+        </section>
+
+        <section class="card pad" aria-label="Contact">
+          <div class="sectionTitle" style="margin:0 0 6px">
+            <h2 style="font-size:18px">Contact</h2>
+            <div class="small">Collabs • questions</div>
+          </div>
+          <p style="margin:10px 0 0; color:var(--muted)">Email: <span style="font-family:var(--mono)">hello@example.com</span></p>
+          <p style="margin:8px 0 0; color:var(--muted)">Instagram: <span style="font-family:var(--mono)">@barelayers</span></p>
+          <p style="margin:10px 0 0; color:var(--muted); font-size:12px">(Replace these with your real details.)</p>
+        </section>
+      </aside>
+    </div>
+
+    <footer aria-label="Footer">
+      <div class="footGrid">
+        <div>
+          <div style="font-family:var(--serif); color:var(--ink)">barelayers</div>
+          <div style="margin-top:6px">Soft luxury • skin-first minimal • faceless editorial.</div>
+        </div>
+        <div class="footLinks" aria-label="Footer links">
+          <a class="navlink" href="#top">Home</a>
+          <a class="navlink" href="#latest">Latest</a>
+          <a class="navlink" href="#categories">Categories</a>
+          <a class="navlink" href="#newsletter">Newsletter</a>
+        </div>
+      </div>
+      <div style="margin-top:10px">© <span id="year"></span> barelayers. All rights reserved.</div>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function fakeSubscribe(e){
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('subMsg');
+      if(!email){
+        msg.textContent = 'Please enter an email.';
+        return false;
+      }
+      msg.textContent = `Subscribed: ${email} — welcome. (Connect this form to Mailchimp/ConvertKit later.)`;
+      return false;
+    }
+  </script>
+</body>
+</html>
